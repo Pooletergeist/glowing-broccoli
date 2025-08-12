@@ -9,6 +9,12 @@ import asyncio
 
 app = FastAPI()
 
+
+@app.get("/")
+def read_root():
+    return {"status": "ok"}
+
+
 # For prototype, use SQLite in memory DB (replace with Postgres in prod)
 DATABASE_URL = "sqlite+aiosqlite:///./test.db"
 database = Database(DATABASE_URL)
