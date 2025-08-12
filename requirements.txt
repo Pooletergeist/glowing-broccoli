@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+jinja2
+databases[sqlite]
+pydantic
+aiofiles
+python-multipart
+

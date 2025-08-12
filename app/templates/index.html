@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QR Signup</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 480px; margin: auto; padding: 1rem; }
+    #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+             background: #333; color: #fff; padding: 0.5rem 1rem; border-radius: 4px;
+             opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
+    #toast.show { opacity: 1; pointer-events: auto; }
+    .bubbles { display: flex; justify-content: space-around; margin: 1rem 0; }
+    .bubble { background: #007bff; color: white; padding: 1rem; border-radius: 50%; width: 80px; text-align: center; cursor: pointer; user-select: none;}
+  </style>
+</head>
+<body>
+  <h1>{{ t.welcome }}</h1>
+
+  <label for="lang-input">Language:</label><br/>
+  <input id="lang-input" type="text" value="{{ lang }}" style="font-size:1.2rem; margin-bottom: 1rem;" />
+
+  <form id="consent-form">
+    <label>First Name or Initial: <input name="first_name" required /></label><br/><br/>
+    <label>Date of Birth: <input name="dob" type="date" required /></label><br/><br/>
+    <label>Contact Info (phone or email): <input name="contact_info" required /></label><br/><br/>
+    <label><input type="checkbox" name="consent_given" required /> I consent to receive reminders per Privacy Policy.</label><br/><br/>
+    <button type="submit">Submit & Continue</button>
+  </form>
+
+  <div class="bubbles">
+    <a class="bubble" href="sms:+15551234567?body=REMINDME" id="sms-bubble">SMS</a>
+    <a class="bubble" href="mailto:reminder@example.com" id="email-bubble">Email</a>
+    <a class="bubble" href="tel:+15551234567" id="call-bubble">Call</a>
+  </div>
+
+  <!-- <div id="toast"></div> -->
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
+
